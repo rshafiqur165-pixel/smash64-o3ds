@@ -6,7 +6,7 @@ BasicInfo:
   Logo: Homebrew
 TitleInfo:
   Category: Application
-  Platform: snake
+  Platform: ctr
   UniqueId: 0xFF640
 Option:
   UseOnSD: true
@@ -25,9 +25,8 @@ AccessControlInfo:
    - DirectSdmcWrite
   MemoryType: Application
   SystemMode: 64MB
-  SystemModeExt: 124MB
-  CpuSpeed: 804MHz
-  EnableL2Cache: true
+  CpuSpeed: 268MHz
+  EnableL2Cache: false
   CanAccessCore2: true
   IdealProcessor: 0
   AffinityMask: 1

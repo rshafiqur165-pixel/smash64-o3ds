@@ -292,7 +292,8 @@ int main(void) {
     extern u32 __ctru_heap_size,__ctru_linear_heap_size;
     port_log("MEMORY heap=%u linear=%u linear_free=%u\n",__ctru_heap_size,__ctru_linear_heap_size,linearSpaceFree());
     if(R_FAILED(rc))return 2;
-    osSetSpeedupEnable(true);initAudio();loadTestInputs();
+    {bool isNew3ds=false;APT_CheckNew3DS(&isNew3ds);if(isNew3ds)osSetSpeedupEnable(true);}
+    initAudio();loadTestInputs();
 #ifdef SSB_BENCH
     {
         /* scene stage fkind frames slider: -1 keeps a default. */

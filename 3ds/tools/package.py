@@ -15,8 +15,8 @@ from build import ROOT,OUT,tool
 # Unique IDs stay in the homebrew range (0xF8000-0xFFFFF), far from any retail
 # title such as Super Smash Bros. for Nintendo 3DS.
 PROFILES={
-    'fresh':dict(name='Smash 64',process='Smash64',unique=0xFF640,product='CTR-P-SS64',stem='smash64'),
-    'unlocked':dict(name='Smash 64: All Unlocked',process='Smash64U',unique=0xFF641,product='CTR-P-SS6U',stem='smash64-unlocked'),
+    'fresh':dict(name='Smash 64',process='Smash64',unique=0xFF650,product='CTR-P-SS64',stem='smash64'),
+    'unlocked':dict(name='Smash 64: All Unlocked',process='Smash64U',unique=0xFF651,product='CTR-P-SS6U',stem='smash64-unlocked'),
 }
 TITLE_VERSION=9
 def title_id(profile):return 0x0004000000000000|(PROFILES[profile]['unique']<<8)
@@ -37,7 +37,7 @@ def main():
     makerom=tool('makerom')
     run(bt,'makesmdh','-s',profile['name'] if args.variant=='release' else 'Smash 64 development','-l','Native New Nintendo 3DS port with stereoscopic 3D',
         '-p','Decompilation and port contributors','-i',dst/'icon.png','-o',dst/'icon.smdh',
-        '-r','regionfree','-f','visible,allow3d,new3ds,recordusage')
+        '-r','regionfree','-f','visible,allow3d,recordusage')
     run(bt,'makebanner','-i',dst/'banner.png','-a',dst/'silent.wav','-o',dst/'banner.bin')
     # Reuse the existing, console-tested homebrew capability profile, with a
     # distinct application identity and this title's private RomFS.

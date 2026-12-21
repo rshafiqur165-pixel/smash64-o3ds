@@ -57,9 +57,9 @@ def main():
     assert content[0x100:0x104]==b'NCCH'
     assert content==(folder/(stem+'.cxi')).read_bytes()
     for off in (0x108,0x118,0x3c8,0x400,0x800):assert struct.unpack_from('<Q',content,off)[0]==title
-    assert content[0x18c]==2 and content[0x18f]&4
+    assert content[0x18c]==1 and content[0x18f]&4
     exhdr=content[0x200:0x600];assert sha(exhdr)==content[0x160:0x180]
-    assert exhdr[0x20c:0x210]==bytes([3,1,4,48])
+    assert exhdr[0x20c:0x210]==bytes([0,0,4,48])
     offset,pages,hashed=struct.unpack_from('<III',content,0x1a0)
     exefs=content[offset*512:(offset+pages)*512]
     assert sha(exefs[:hashed*512])==content[0x1c0:0x1e0]
@@ -119,7 +119,7 @@ def main():
             offset=address-segment[2]
             actual=u32(elf,segment[1]+offset) if offset+4<=segment[4] else 0
             assert actual==value,(name,hex(actual),hex(value));defaults[name]=hex(actual)
-    result=dict(development_only=metadata['development_only'],startup_defaults=defaults,title_id=f'{title:016x}',title_version=title_version,cpu_mhz=804,l2=True,memory_mb=124,
+    result=dict(development_only=metadata['development_only'],startup_defaults=defaults,title_id=f'{title:016x}',title_version=title_version,cpu_mhz=268,l2=False,memory_mb=64,
         executable_bytes_verified=len(code),assets_verified=packaged,sha256=sha(raw).hex())
     (folder/'verified.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 
