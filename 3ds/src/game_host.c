@@ -45,7 +45,9 @@ void port_dump_backtrace(void) {port_log("frame=%u thread=%d\n",ssb_frame_count,
 int port_get_frame_count(void) {return ssb_frame_count;}
 int port_get_last_dl_defer_n(void) {return 1;}
 void port_sim_load_stall(int n) {} /* Desktop timing estimator, not engine logic. */
+volatile int native_skip_render;
 void port_submit_display_list(void* dl) {
+    if(native_skip_render)return;
     ssb_display_lists++; ssb_last_display_list=(uintptr_t)dl;
     native_submit_display_list(dl);
 }

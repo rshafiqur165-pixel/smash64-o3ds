@@ -19,6 +19,9 @@
 extern void ssb_game_init(void),ssb_game_tick(void);
 extern void nativeAssetsShutdown(void);
 extern volatile uint32_t ssb_frame_count,ssb_display_lists;
+extern volatile int native_skip_render;extern int native_render_async;
+static uint64_t o3dsSched;static unsigned o3dsSkipRun;
+#define O3DS_PERIOD ((uint64_t)(SYSCLOCK_ARM11/59.8261))
 uint32_t __stacksize__=512*1024;
 #ifdef SSB_PROFILE_UNLOCKED
 int native_profile_unlocked=1;
@@ -232,7 +235,7 @@ static void initAudio(void) {
     if(!pcm){ndspExit();return;}
     ndspSetOutputMode(NDSP_OUTPUT_STEREO);
     ndspChnSetInterp(0,NDSP_INTERP_POLYPHASE);
-    ndspChnSetRate(0,16000);
+    ndspChnSetRate(0,32000);
     ndspChnSetFormat(0,NDSP_FORMAT_STEREO_PCM16);
     float mix[12]={1,1};ndspChnSetMix(0,mix);
     for(unsigned i=0;i<6;i++)wave[i].data_vaddr=pcm+i*AUDIO_BUFFER_SAMPLES*2;
@@ -342,6 +345,13 @@ int main(void) {
     while(aptMainLoop()) {
         scanInput();
         unsigned previousLists=ssb_display_lists;
+        {   /* O3DS frame skipping: keep game time on schedule by dropping draws when behind. */
+            uint64_t nowT=svcGetSystemTick();
+            if(!o3dsSched||nowT>o3dsSched+O3DS_PERIOD*10)o3dsSched=nowT;
+            native_skip_render=0;
+            if(!native_render_async&&nowT>o3dsSched+O3DS_PERIOD*3/4&&o3dsSkipRun<2){native_skip_render=1;o3dsSkipRun++;}
+            else o3dsSkipRun=0;
+        }
         native_perf_render.audio_ms=0;
         native_perf_render.render_total_ms=0;
         native_asset_reads=native_asset_hits=native_asset_bytes=0;
@@ -402,7 +412,13 @@ int main(void) {
          * overrun rather than a whole extra frame. Otherwise frame submission
          * itself waited for vblank (C3D_FRAME_SYNCDRAW). */
         if(native_render_async)gspWaitForEvent(GSPGPU_EVENT_VBlank0,false);
-        else if(ssb_display_lists==previousLists)gspWaitForVBlank();
+        else {
+            uint64_t t=svcGetSystemTick();o3dsSched+=O3DS_PERIOD;
+            if(t<=o3dsSched+O3DS_PERIOD/2){
+                if(ssb_display_lists==previousLists)gspWaitForVBlank();
+                o3dsSched=svcGetSystemTick();
+            }
+        }
 #else
         gspWaitForVBlank();
 #endif

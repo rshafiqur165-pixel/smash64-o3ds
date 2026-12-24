@@ -104,7 +104,7 @@ SYAudioSettings dSYAudioPublicSettings =
 {
     gSYAudioHeapBuffer,             // Heap base
     ARRAY_COUNT(gSYAudioHeapBuffer),// Heap size
-    16000,                          // Output rate
+    32000,                          // Output rate
     16,                             // Max pvoices
     24,                             // Max vvoices
     128,                            // Max updates
