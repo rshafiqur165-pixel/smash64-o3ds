@@ -6,6 +6,7 @@
 #include <cstring>
 
 extern "C" void port_log(const char*, ...);
+extern "C" unsigned int __ctru_heap_size;
 namespace {
 constexpr size_t FileCount=2132;
 struct Entry { uint32_t offset,size,deps; uint16_t internal,external; uint32_t reserved; };
@@ -56,7 +57,7 @@ void openPack() {
     packBytes=(size_t)length;
     for(const auto& e:assetIndex)if(e.offset>packBytes||e.size>packBytes-e.offset||e.deps*2>packBytes-e.offset-e.size)
         fail("pack entry outside payload");
-    residentPack=(uint8_t*)std::malloc(packBytes);
+    residentPack=__ctru_heap_size>=64u*1024*1024?(uint8_t*)std::malloc(packBytes):nullptr; /* o3ds-small-heap */
     if(residentPack){
         std::rewind(pack);
         if(std::fread(residentPack,1,packBytes,pack)!=packBytes)fail("truncated resident pack");

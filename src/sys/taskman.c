@@ -39,7 +39,7 @@ _Static_assert(sizeof(uintptr_t) == 8 || sizeof(uintptr_t) == 4,
  * tripping through the taskman API. See docs/bugs/dl_link_stale_pointer
  * _guard_2026-05-09.md for the recycle rationale. */
 void *gPortSceneHeap = NULL;
-const size_t gPortSceneHeapSize = 16 * 1024 * 1024;
+size_t gPortSceneHeapSize = 16 * 1024 * 1024;
 #endif
 
 // externs
@@ -1379,9 +1379,12 @@ void syTaskmanStartTask(SYTaskmanSetup *tsetup)
 		}
 		if (gPortSceneHeap == NULL)
 		{
+			{extern unsigned int __ctru_heap_size; /* o3ds-small-heap */
+				if(__ctru_heap_size&&__ctru_heap_size<64u*1024*1024)gPortSceneHeapSize=8u*1024*1024;}
 			gPortSceneHeap = malloc(gPortSceneHeapSize);
 			if (gPortSceneHeap == NULL)
 			{
+				{extern void port_heap_report(void);port_heap_report();}
 				port_log("SSB64: syTaskmanStartTask — failed to allocate PORT heap size=0x%llx\n",
 				         (unsigned long long)gPortSceneHeapSize);
 				while (TRUE);

@@ -44,7 +44,7 @@ volatile uint32_t ssb_test_boot_gate=1;
 volatile uint32_t ssb_test_frame_limit;
 volatile uint32_t ssb_test_inputs;
 volatile uint32_t ssb_test_logging;
-volatile uint32_t ssb_test_metrics;
+volatile uint32_t ssb_test_metrics=1;
 volatile uint32_t ssb_test_boot_gate=1;
 #else
 volatile uint32_t ssb_test_frame_limit=600;
@@ -181,10 +181,21 @@ static uint32_t audioQueued(void) {
     return queued;
 }
 volatile uint32_t native_test_fixed_audio_pace;
+static NativeAudioPace pace;
 int32_t portAudioPaceSamples(int32_t high,int32_t low,int32_t rate) {
-    static NativeAudioPace pace;
     if(!audioReady||rate<=0||native_test_fixed_audio_pace)return 0;
     return nativeAudioPace(&pace,audioQueued(),rate);
+}
+
+/* Extra synthesis pass needed this frame? Returns a sample count (2-5 chunks) or 0. */
+int32_t portAudioPaceMore(int32_t rate) {
+    if(!audioReady||rate<=0)return 0;
+    const int32_t target=(rate/60)*3,queued=audioQueued();
+    int32_t chunks=(target-queued)/AUDIO_CHUNK_SAMPLES;
+    if(chunks<2)return 0;
+    if(chunks>AUDIO_MAX_CHUNKS)chunks=AUDIO_MAX_CHUNKS;
+    pace.lastMade+=chunks*AUDIO_CHUNK_SAMPLES;
+    return chunks*AUDIO_CHUNK_SAMPLES;
 }
 void portAudioSubmitFrame(const void* samples,int count) {
     if(count<=0 || count>AUDIO_BUFFER_SAMPLES)abort();
@@ -221,7 +232,7 @@ static void initAudio(void) {
     if(!pcm){ndspExit();return;}
     ndspSetOutputMode(NDSP_OUTPUT_STEREO);
     ndspChnSetInterp(0,NDSP_INTERP_POLYPHASE);
-    ndspChnSetRate(0,32000);
+    ndspChnSetRate(0,16000);
     ndspChnSetFormat(0,NDSP_FORMAT_STEREO_PCM16);
     float mix[12]={1,1};ndspChnSetMix(0,mix);
     for(unsigned i=0;i<6;i++)wave[i].data_vaddr=pcm+i*AUDIO_BUFFER_SAMPLES*2;
@@ -423,4 +434,16 @@ int main(void) {
     port_stats("EXIT frames=%lu dl=%lu\n",ssb_frame_count,ssb_display_lists);
     if(logFile){fclose(logFile);logFile=NULL;}
     romfsExit();gfxExit();return 0;
+}
+
+/* heap diagnostics */
+extern void* __real_malloc(size_t);
+void* __wrap_malloc(size_t n){
+    void* p=__real_malloc(n);
+    if(n>=256*1024)port_log("BIGMALLOC n=%lu p=%p caller=%p\n",(unsigned long)n,p,__builtin_return_address(0));
+    return p;
+}
+void port_heap_report(void){
+    struct mallinfo m=mallinfo();
+    port_log("HEAPDIAG used=%d free=%d arena=%d\n",(int)m.uordblks,(int)m.fordblks,(int)m.arena);
 }

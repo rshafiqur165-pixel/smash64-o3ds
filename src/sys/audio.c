@@ -104,7 +104,7 @@ SYAudioSettings dSYAudioPublicSettings =
 {
     gSYAudioHeapBuffer,             // Heap base
     ARRAY_COUNT(gSYAudioHeapBuffer),// Heap size
-    32000,                          // Output rate
+    16000,                          // Output rate
     16,                             // Max pvoices
     24,                             // Max vvoices
     128,                            // Max updates
@@ -291,6 +291,7 @@ extern void func_80026174_26D74(void*, u8);
  * per second. Returns 0 to use the fixed pacing below. */
 extern s32 portAudioPaceSamples(s32 high_count, s32 low_count, s32 target_rate) __attribute__((weak));
 extern void portAudioBeforeSynthesis(void) __attribute__((weak));
+extern s32 portAudioPaceMore(s32 target_rate) __attribute__((weak));
 
 static s16 syAudioGetPortSampleCount(void)
 {
@@ -1188,6 +1189,18 @@ void syAudioThreadMain(void *arg)
 
             portAudioSubmitFrame(sSYAudioDataBuffers[port_id_mod3],
                                  dSYAudioSampleCounts[port_id_mod3]);
+            if (portAudioPaceMore != NULL)
+            {
+                s32 port_extra_pass, port_more;
+                for (port_extra_pass = 0; port_extra_pass < 2; port_extra_pass++)
+                {
+                    port_more = portAudioPaceMore(sSYAudioCurrentSettings.output_rate);
+                    if (port_more <= 0) break;
+                    n_alAudioFrame(sSYAudioCurrentAcmdListBuffer, &port_cmdLen,
+                                   sSYAudioDataBuffers[port_id_mod3], port_more);
+                    portAudioSubmitFrame(sSYAudioDataBuffers[port_id_mod3], port_more);
+                }
+            }
 
             dSYAudioCurrentTic++;
 
