@@ -12,7 +12,7 @@ This is an unofficial fork of [2gifts' New 3DS port](https://github.com/2gifts/s
 
 The Old 3DS is a small, slow console, and this port is honest about it:
 
-- **Menus and title screen:** about 50 to 60 FPS.
+- **Menus and title screen:** about 50-60 FPS.
 - **Fights:** usually around 20 FPS on screen. Lighter scenes can reach 30.
 - **Game speed:** when the console falls behind, the port skips drawing some frames instead of slowing the game down. The picture is choppier than the game speed, but matches stay much closer to normal speed.
 - **Audio:** mostly smooth, with some slight stutter in team battles.
@@ -21,7 +21,7 @@ The Old 3DS is a small, slow console, and this port is honest about it:
 ## Known issues
 
 - The opening logos run slowly and the intro is out of sync with its music.
-- Yoshi's egg (the up special) shows as a black egg.
+- Yoshi's egg (Up Special) shows as a black egg.
 - Grab is on ZL/ZR in the original port, and the Old 3DS has no ZL/ZR, so grab isn't reachable yet.
 - The C-stick options need a New 3DS and do nothing on Old 3DS.
 - Local and wireless multiplayer are not implemented.
