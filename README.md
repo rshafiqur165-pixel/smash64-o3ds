@@ -1,6 +1,6 @@
 # Smash 64 for Old Nintendo 3DS
 
-A fork of the New Nintendo 3DS native port of **Super Smash Bros. for Nintendo 64**, optimized for homebrewed Old Nintendo 3DS systems, built from the game's decompilation. The original game runs on the ARM11 CPU and renders through the PICA200 GPU, with stereoscopic 3D controlled by the console's 3D slider.
+A fork of the New Nintendo 3DS native port of **Super Smash Bros. for Nintendo 64**, optimized for homebrewed Old Nintendo 3DS systems, built from the game's decompilation. The original game runs on the ARM11 CPU and renders through the PICA200 GPU, with stereoscopic 3D controlled by the console's 3D slider. **THIS IS A BETA RELEASE.**
 
 <table>
   <tr>
@@ -26,15 +26,15 @@ A fork of the New Nintendo 3DS native port of **Super Smash Bros. for Nintendo 6
 - Two installable versions with separate saves: **Smash 64** (unlock things by playing, or import your N64 save) and **Smash 64: All Unlocked**.
 - Rendering on the New 3DS's third CPU core, alongside the game, as the N64's graphics chip worked.
 
-This fork targets specifically the **Original 3DS/2DS models.** Local and wireless multiplayer are not implemented. Performance is optimized for the New 3DS; a locked 30 FPS is not guaranteed in every situation.
+This fork targets specifically the **Original 3DS/2DS models.** Local and wireless multiplayer are not implemented. Performance is optimized for the Old 3DS; a locked 30 FPS is not guaranteed in every situation.
 
 ## Installation
 
 This is a **source release**. You need your own **US 1.0 Super Smash Bros. ROM** (`.z64`, `.n64` or `.v64`) to build the CIA files; no ROM, extracted game assets, save files, or prebuilt game binaries are distributed here.
 
-**Easiest (Windows):** download `Smash64-3DS-CIA-Builder-vX.Y.Z.zip` from [Releases](https://github.com/2gifts/smash64-3ds/releases), extract it, double-click **`Build Smash 64 CIA.bat`**, and choose your ROM. The first build downloads the pinned tools and takes 10–30 minutes; it produces both CIA files and explains the last steps. Developers can follow the [build guide](docs/BUILD-3DS.md) instead.
+**Easiest (Windows):** download `Smash64-3DS-CIA-Builder-v0.1.0-o3ds-beta1.zip` from [Releases](https://github.com/rshafiqur165-pixel/smash64-o3ds/releases), extract it, double-click **`Build Smash 64 CIA.bat`**, and choose your ROM. The first build downloads the pinned tools and takes 10–30 minutes; it produces both CIA files and explains the last steps. Developers can follow the [build guide](docs/BUILD-3DS.md) instead.
 
-1. Copy `Smash64-New3DS.cia` and/or `Smash64-New3DS-Unlocked.cia` to the SD card in your homebrewed New 3DS.
+1. Copy `Smash64.cia` and/or `Smash64-New3DS-Unlocked.cia` to the SD card in your homebrewed New 3DS.
 2. Open **FBI**, select each CIA, and choose **Install CIA**.
 3. Launch **Smash 64** from the HOME Menu and adjust the 3D slider to taste. The All Unlocked version's icon has an **ALL** badge.
 
