@@ -35,7 +35,7 @@ def main():
         wav.setparams((2,2,32000,0,'NONE','not compressed'));wav.writeframes(bytes(32000*4))
     bt=tool('bannertool')
     makerom=tool('makerom')
-    run(bt,'makesmdh','-s',profile['name'] if args.variant=='release' else 'Smash 64 development','-l','Native New Nintendo 3DS port with stereoscopic 3D',
+    run(bt,'makesmdh','-s',profile['name'] if args.variant=='release' else 'Smash 64 development','-l','Unofficial Old 3DS port of Smash 64',
         '-p','Decompilation and port contributors','-i',dst/'icon.png','-o',dst/'icon.smdh',
         '-r','regionfree','-f','visible,allow3d,recordusage')
     run(bt,'makebanner','-i',dst/'banner.png','-a',dst/'silent.wav','-o',dst/'banner.bin')

@@ -29,7 +29,7 @@ function Test-Writable($Dir) {
     }
 }
 
-Write-Host 'Smash 64 for New 3DS - CIA builder'
+Write-Host 'Smash 64 for Old 3DS (unofficial fork) - CIA builder'
 Write-Host '=================================='
 Write-Host 'This builds the game from your own Super Smash Bros. ROM. The first build takes'
 Write-Host '10 to 30 minutes and needs an internet connection and about 3 GB of free space.'

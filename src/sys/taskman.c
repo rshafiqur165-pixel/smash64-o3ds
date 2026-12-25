@@ -1384,7 +1384,6 @@ void syTaskmanStartTask(SYTaskmanSetup *tsetup)
 			gPortSceneHeap = malloc(gPortSceneHeapSize);
 			if (gPortSceneHeap == NULL)
 			{
-				{extern void port_heap_report(void);port_heap_report();}
 				port_log("SSB64: syTaskmanStartTask — failed to allocate PORT heap size=0x%llx\n",
 				         (unsigned long long)gPortSceneHeapSize);
 				while (TRUE);

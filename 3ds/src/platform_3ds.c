@@ -20,7 +20,7 @@ extern void ssb_game_init(void),ssb_game_tick(void);
 extern void nativeAssetsShutdown(void);
 extern volatile uint32_t ssb_frame_count,ssb_display_lists;
 extern volatile int native_skip_render;extern int native_render_async;
-static uint64_t o3dsSched;static unsigned o3dsSkipRun;
+static uint64_t o3dsSched;static unsigned o3dsSkipRun;static uint64_t o3dsLastStart,o3dsRenderCost;static int o3dsLastRendered;
 #define O3DS_PERIOD ((uint64_t)(SYSCLOCK_ARM11/59.8261))
 uint32_t __stacksize__=512*1024;
 #ifdef SSB_PROFILE_UNLOCKED
@@ -47,7 +47,7 @@ volatile uint32_t ssb_test_boot_gate=1;
 volatile uint32_t ssb_test_frame_limit;
 volatile uint32_t ssb_test_inputs;
 volatile uint32_t ssb_test_logging;
-volatile uint32_t ssb_test_metrics=1;
+volatile uint32_t ssb_test_metrics;
 volatile uint32_t ssb_test_boot_gate=1;
 #else
 volatile uint32_t ssb_test_frame_limit=600;
@@ -348,9 +348,11 @@ int main(void) {
         {   /* O3DS frame skipping: keep game time on schedule by dropping draws when behind. */
             uint64_t nowT=svcGetSystemTick();
             if(!o3dsSched||nowT>o3dsSched+O3DS_PERIOD*10)o3dsSched=nowT;
+            if(o3dsLastRendered)o3dsRenderCost=nowT-o3dsLastStart;
             native_skip_render=0;
-            if(!native_render_async&&nowT>o3dsSched+O3DS_PERIOD*3/4&&o3dsSkipRun<2){native_skip_render=1;o3dsSkipRun++;}
+            if(!native_render_async&&nowT>o3dsSched+O3DS_PERIOD*3/4&&o3dsSkipRun<(o3dsRenderCost>O3DS_PERIOD*5?6u:2)){native_skip_render=1;o3dsSkipRun++;}
             else o3dsSkipRun=0;
+            o3dsLastStart=nowT;o3dsLastRendered=!native_skip_render;
         }
         native_perf_render.audio_ms=0;
         native_perf_render.render_total_ms=0;
@@ -452,14 +454,3 @@ int main(void) {
     romfsExit();gfxExit();return 0;
 }
 
-/* heap diagnostics */
-extern void* __real_malloc(size_t);
-void* __wrap_malloc(size_t n){
-    void* p=__real_malloc(n);
-    if(n>=256*1024)port_log("BIGMALLOC n=%lu p=%p caller=%p\n",(unsigned long)n,p,__builtin_return_address(0));
-    return p;
-}
-void port_heap_report(void){
-    struct mallinfo m=mallinfo();
-    port_log("HEAPDIAG used=%d free=%d arena=%d\n",(int)m.uordblks,(int)m.fordblks,(int)m.arena);
-}

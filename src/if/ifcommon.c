@@ -3268,7 +3268,6 @@ void ifCommonBattlePauseUpdateInterface(void)
         (
             (button_hold & A_BUTTON) &&
             (button_hold & B_BUTTON) &&
-            (button_hold & R_TRIG) &&
             (button_hold & Z_TRIG)
         )
         {

@@ -1192,7 +1192,7 @@ void syAudioThreadMain(void *arg)
             if (portAudioPaceMore != NULL)
             {
                 s32 port_extra_pass, port_more;
-                for (port_extra_pass = 0; port_extra_pass < 2; port_extra_pass++)
+                for (port_extra_pass = 0; port_extra_pass < 3; port_extra_pass++)
                 {
                     port_more = portAudioPaceMore(sSYAudioCurrentSettings.output_rate);
                     if (port_more <= 0) break;

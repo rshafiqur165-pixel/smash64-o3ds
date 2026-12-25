@@ -72,7 +72,7 @@ def main():
          '--start-group',OUT/'libssb64-game.a',OUT/'libssb64-support.a',
          '-lstdc++',*(['-lcitro3d'] if args.render else []),'-lctru','-lm','-lc','-lsysbase','-lgcc','--end-group',
          gcc/'crtend.o',gcc/'crtn.o','-o',elf]
-    cmd+=['--wrap=malloc','--wrap=abort','--wrap=ftParamUpdatePlayerBattleStats','--wrap=lbCommonDrawSObjAttr']
+    cmd+=['--wrap=abort','--wrap=ftParamUpdatePlayerBattleStats','--wrap=lbCommonDrawSObjAttr']
     cmd+=['--wrap=ftCommonAttackLw4CheckInterruptSquat']
     if args.bench:cmd+=['--wrap=lbRelocGetForceExternHeapFile','--wrap=portRelocByteSwapBlob','--wrap=port_aobj_register_halfswapped_range','--wrap=port_aobj_event32_unhalfswap_stream','--wrap=port_aobj_unhalfswap_visit']
     if args.render:cmd+=['--wrap=portResetStructFixups','--wrap=portEvictStructFixupsInRange','--wrap=portTextureCacheDeleteRange']

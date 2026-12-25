@@ -30,7 +30,7 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[2]  # the builder's copy of the repository
-ISSUES = 'https://github.com/2gifts/smash64-3ds/issues'
+ISSUES = 'https://github.com/YOURNAME/smash64-o3ds/issues'
 MINGIT = ('https://github.com/git-for-windows/git/releases/download/v2.56.0.windows.1/MinGit-2.56.0-64-bit.zip',
           '064b440ff870ed5198527e8f3a92cdf5bd2fd0fedf5e718af95e3fdaddeff718')
 # Pillow for the HOME Menu icon and banner, for the portable Python 3.14.
@@ -299,7 +299,7 @@ def link_or_copy(source, dest):
         shutil.copyfile(source, dest)
 
 
-NEXT_STEPS = """Smash 64 for New 3DS - your build is ready
+NEXT_STEPS = """Smash 64 for Old 3DS - your build is ready
 ==========================================
 
 1. Put your 3DS's SD card in this computer.
@@ -327,7 +327,7 @@ Updating later: download the newest builder, build again, and install the
 new CIA files in FBI. Your saves are kept.
 
 Problems? The full log is {work}\\build-log.txt. Please attach it when
-asking for help at https://github.com/2gifts/smash64-3ds/issues
+asking for help at https://github.com/YOURNAME/smash64-o3ds/issues
 """
 
 
