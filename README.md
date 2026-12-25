@@ -1,77 +1,85 @@
-# Smash 64 for New Nintendo 3DS
+# Smash 64 for Old 3DS (unofficial beta)
 
-A native port of **Super Smash Bros. for Nintendo 64** to homebrewed New Nintendo 3DS systems, built from the game's decompilation. The original game runs on the ARM11 CPU and renders through the PICA200 GPU, with stereoscopic 3D controlled by the console's 3D slider.
+Because the original 3DS deserves a Smash 64 too.
 
-<table>
-  <tr>
-    <th>Stereoscopic gameplay</th>
-    <th>Live match HUD</th>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/media/stereo-gameplay.gif" width="400" height="240" alt="Dream Land gameplay alternating between the actual left-eye and right-eye views to demonstrate depth"></td>
-    <td align="center"><img src="docs/media/bottom-screen-gameplay.png" width="320" height="240" alt="Bottom screen during a four-player stock match, showing character portraits, damage percentages, remaining stocks, and touch controls"></td>
-  </tr>
-</table>
+This is an unofficial fork of [2gifts' New 3DS port](https://github.com/2gifts/smash64-3ds), made with their permission, that squeezes the game onto the **Old Nintendo 3DS, 3DS XL and 2DS**. It's a native port built from the game's decompilation: the game runs on the ARM11 CPU and draws through the PICA200 GPU, with no emulator in between.
 
-*Captured in Azahar from v1.0.0. The wigglegram alternates both eyes of a single gameplay frame to preview the depth; on a 3DS, each eye sees its own view simultaneously.*
+> **Beta.** It runs and it's playable, but it is not smooth like the New 3DS version. Read "What to expect" before you build it.
+>
+> **Own a New 3DS?** Use the [original port](https://github.com/2gifts/smash64-3ds). It runs far faster there, because the Old 3DS has about a third of the CPU speed and no extra core.
+
+## What to expect
+
+The Old 3DS is a small, slow console, and this port is honest about it:
+
+- **Menus and title screen:** about 50 to 60 FPS.
+- **Fights:** usually around 20 FPS on screen. Lighter scenes can reach 30.
+- **Game speed:** when the console falls behind, the port skips drawing some frames instead of slowing the game down. The picture is choppier than the game speed, but matches stay much closer to normal speed.
+- **Audio:** mostly smooth, with some slight stutter in team battles.
+- **3D slider:** it works, but every frame is drawn twice, so leave it off for the best speed.
+
+## Known issues
+
+- The opening logos run slowly and the intro is out of sync with its music.
+- Yoshi's egg (the up special) shows as a black egg.
+- Grab is on ZL/ZR in the original port, and the Old 3DS has no ZL/ZR, so grab isn't reachable yet.
+- The C-stick options need a New 3DS and do nothing on Old 3DS.
+- Local and wireless multiplayer are not implemented.
 
 ## Features
 
 - Original single-player modes and Versus against CPU opponents.
-- Full-height 4:3 gameplay, with optional widescreen that expands the camera view without stretching fighters.
-- A bottom-screen HUD with character portraits, damage, stocks or scores, and a true-combo counter.
-- Touch controls for display settings, FPS information, and control options.
-- Optional **tap jump off** and **C-stick smash attacks / directional aerials**. X/Y jumping remains available.
-- Saves, saved preferences, native audio, and bounded performance reports for troubleshooting.
-- Two installable versions with separate saves: **Smash 64** (unlock things by playing, or import your N64 save) and **Smash 64: All Unlocked**.
-- Rendering on the New 3DS's third CPU core, alongside the game, as the N64's graphics chip worked.
-
-This port targets **New Nintendo 3DS and New Nintendo 3DS XL**. Original 3DS/2DS models are not supported. Local and wireless multiplayer are not implemented. Performance is optimized for the New 3DS; a locked 60 FPS is not guaranteed in every situation.
+- Full-height 4:3 gameplay, with optional widescreen.
+- A bottom-screen HUD with character portraits, damage, stocks or scores, plus touch buttons for view and control options.
+- Saves, saved preferences and native audio.
+- Two installable versions with separate saves: Smash 64 (unlock things by playing, or import your N64 save) and Smash 64: All Unlocked.
 
 ## Installation
 
-This is a **source release**. You need your own **US 1.0 Super Smash Bros. ROM** (`.z64`, `.n64` or `.v64`) to build the CIA files; no ROM, extracted game assets, save files, or prebuilt game binaries are distributed here.
+This is a source release. You need your own **US 1.0 Super Smash Bros. ROM** (.z64, .n64 or .v64) to build the CIA files. No ROM, extracted game assets, save files or prebuilt game binaries are distributed here.
 
-**Easiest (Windows):** download `Smash64-3DS-CIA-Builder-vX.Y.Z.zip` from [Releases](https://github.com/2gifts/smash64-3ds/releases), extract it, double-click **`Build Smash 64 CIA.bat`**, and choose your ROM. The first build downloads the pinned tools and takes 10–30 minutes; it produces both CIA files and explains the last steps. Developers can follow the [build guide](docs/BUILD-3DS.md) instead.
+**Easiest (Windows):** download the CIA Builder zip from [Releases](https://github.com/rshafiqur165-pixel/smash64-o3ds/releases), extract it, double-click `Build Smash 64 CIA.bat`, and choose your ROM. The first build downloads the pinned tools and takes 10 to 30 minutes. It produces both CIA files and explains the last steps.
 
-1. Copy `Smash64-New3DS.cia` and/or `Smash64-New3DS-Unlocked.cia` to the SD card in your homebrewed New 3DS.
-2. Open **FBI**, select each CIA, and choose **Install CIA**.
-3. Launch **Smash 64** from the HOME Menu and adjust the 3D slider to taste. The All Unlocked version's icon has an **ALL** badge.
+> **Extracting the zip:** it holds about 11,000 small files, and Windows' built-in "Extract All" can take very long. Use [7-Zip](https://www.7-zip.org/), or run `tar -xf <zip file>` in PowerShell.
 
-For audio, `/3ds/dspfirm.cdc` must be present. Current Luma3DS provides a DSP firmware dump in **Rosalina â†’ Miscellaneous options**. Use the firmware from your own console.
+Developers can follow the [build guide](docs/BUILD-3DS.md) instead.
 
-Saves, settings and reports live in `/3ds/ssb64/` (and `/3ds/ssb64-unlocked/` for All Unlocked). Updates keep the same title IDs and saves; back up these folders before updating. An optional N64 `.srm` save can be imported when building (build guide); otherwise Smash 64 starts with a fresh save. Exit with the HOME button.
+1. Copy `Smash64-New3DS.cia` and/or `Smash64-New3DS-Unlocked.cia` to the SD card of your homebrewed Old 3DS. (The file names still say "New3DS". That's a leftover from the original port. These are the Old 3DS builds.)
+2. Open FBI, select each CIA, and choose **Install CIA**.
+3. Launch Smash 64 from the HOME Menu. The All Unlocked version's icon has an ALL badge.
+4. For audio, `/3ds/dspfirm.cdc` must be present. Current Luma3DS can dump it from your own console (Rosalina, then Miscellaneous options, then Dump DSP firmware).
 
-The title IDs are `000400000FF64000` and `000400000FF64100`. Neither can replace Super Smash Bros. for Nintendo 3DS; CIA files built elsewhere may use other IDs and are not supported here.
+Saves, settings and reports live in `/3ds/ssb64/` (and `/3ds/ssb64-unlocked/` for All Unlocked). Back these folders up before updating. An optional N64 `.srm` save can be imported when building (see the build guide). Otherwise Smash 64 starts with a fresh save. Exit with the HOME button.
+
+The title IDs are `000400000FF65000` and `000400000FF65100`, so this fork installs alongside the New 3DS port. Neither can replace Super Smash Bros. for Nintendo 3DS.
 
 ## Controls
 
 | Input | Action |
-|---|---|
+| --- | --- |
 | Circle Pad | Move; tap up to jump when enabled |
 | A / B | Attack / special |
 | X or Y | Jump |
 | L or R | Shield |
-| ZL or ZR | Grab |
 | D-pad Up | Taunt |
 | Start | Pause |
 | D-pad, on fighter select | Costume color (like the N64 C buttons) |
-| C-stick, when enabled | Smash attack on the ground; directional aerial in the air |
 
-Tap **CONTROLS** on the bottom screen to switch **TAP JUMP** between ON/OFF or **C-STICK** between OFF/SMASH. Defaults preserve the original controls: tap jump on, C-stick off. Return the nub to center between attacks. Options save automatically and apply to the built-in player controls.
+Tap **CONTROLS** on the bottom screen to switch tap jump on or off. Tap **VIEW** for 4:3 or widescreen, and **FPS** for performance details. Options save automatically.
 
-Tap **VIEW** for 4:3/widescreen and **FPS** for performance details. Reports are saved automatically after each match and rotate through eight files in `/3ds/ssb64/perf/`; they do not accumulate per-frame logs indefinitely. The circle pad has a small deadzone so a resting stick does not drift.
+**Quitting a match:** press **Start** to pause, then hold **A + B + L** (or R). The N64 combo also needs the R button, which the Old 3DS doesn't have, so this fork uses a shorter one.
 
 ## Building and contributing
 
-The [Windows build guide](docs/BUILD-3DS.md) covers the toolchain and ROM requirements. The `3ds/` directory contains the platform code and build tools; the root `src/` directory contains the game code. Dependencies are pinned as Git submodules. Please do not submit ROMs, extracted assets, saves, firmware, or compiled game packages in issues or pull requests.
+The [Windows build guide](docs/BUILD-3DS.md) covers the toolchain and ROM requirements. The `3ds/` directory contains the platform code and build tools, and the root `src/` directory contains the game code. Dependencies are pinned as Git submodules. Please do not submit ROMs, extracted assets, saves, firmware or compiled game packages in issues or pull requests.
 
-Bug reports are most useful with the console model, stage, fighters, display mode, 3D slider setting, and relevant performance report. Emulator results help reproduce bugs but do not establish console performance.
+Bug reports are most useful with the console model (Old 3DS, XL or 2DS), stage, fighters, display mode, 3D slider setting, and what you saw. If a build fails, attach the `build-log.txt` from the builder.
 
 ## Credits
 
+- **[2gifts](https://github.com/2gifts/smash64-3ds)** for the original New 3DS port this fork is based on, and for permission to make it.
 - [ssb-decomp-re](https://github.com/VetriTheRetri/ssb-decomp-re) and its contributors for the original decompilation.
-- [JRickey's BattleShip](https://github.com/JRickey/BattleShip) and its port-patches branch for the native engine, asset, and audio work this port builds on.
-- [SM64 3DS graphics backend](https://github.com/mkst/sm64-port/tree/3ds-port), devkitPro, libctru, citro3d, and the 3DS homebrew community.
+- [JRickey's BattleShip](https://github.com/JRickey/BattleShip) for the native engine, asset and audio work this port builds on.
+- The [SM64 3DS graphics backend](https://github.com/mkst/sm64-port/tree/3ds-port), devkitPro, libctru, citro3d and the 3DS homebrew community.
 
-Component licenses and notices are retained in [3ds/licenses](3ds/licenses) and the upstream sources. The graphics backend permits source distribution, not binary redistribution; this repository therefore publishes source only. Original game and HOME Menu artwork belong to Nintendo / HAL Laboratory. This is an unofficial fan project, not affiliated with or endorsed by Nintendo.
+Component licenses and notices are retained in [3ds/licenses](3ds/licenses) and the upstream sources. The graphics backend permits source distribution, not binary redistribution, so this repository publishes source only. Original game and HOME Menu artwork belong to Nintendo / HAL Laboratory. This is an unofficial fan project, not affiliated with or endorsed by Nintendo.
